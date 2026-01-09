@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Animations | Three CSS & JS Animations</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #0a0a16;
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+        
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 
+                0 0 5px #ff00ff,
+                0 0 10px #ff00ff,
+                0 0 15px #ff00ff,
+                0 0 20px #ff00ff,
+                0 0 25px #ff00ff;
+            animation: neon-pulse 2s infinite alternate;
+        }
+        
+        @keyframes neon-pulse {
+            from {
+                text-shadow: 
+                    0 0 5px #ff00ff,
+                    0 0 10px #ff00ff,
+                    0 0 15px #ff00ff,
+                    0 0 20px #ff00ff,
+                    0 0 25px #ff00ff;
+            }
+            to {
+                text-shadow: 
+                    0 0 10px #00ffff,
+                    0 0 20px #00ffff,
+                    0 0 30px #00ffff,
+                    0 0 40px #00ffff,
+                    0 0 50px #00ffff;
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(160, 174, 192, 0.5);
+        }
+        
+        .animations-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+        
+        .animation-card {
+            background: rgba(20, 20, 40, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            width: 100%;
+            max-width: 350px;
+            box-shadow: 
+                0 0 10px rgba(0, 255, 255, 0.3),
+                0 0 20px rgba(255, 0, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .animation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ff00ff);
+            animation: border-glow 3s infinite linear;
+        }
+        
+        @keyframes border-glow {
+            0% { background-position: -100px 0; }
+            100% { background-position: 100px 0; }
+        }
+        
+        .animation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.5),
+                0 0 30px rgba(255, 0, 255, 0.3);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+        
+        .card-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 10px currentColor;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #fff;
+            text-shadow: 0 0 5px currentColor;
+        }
+        
+        .animation-area {
+            height: 200px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(0, 255, 255, 0.1);
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(90deg, #ff00ff, #00ffff);
+            color: #0a0a16;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 0 10px rgba(255, 0, 255, 0.5);
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 15px rgba(255, 0, 255, 0.8),
+                0 0 20px rgba(0, 255, 255, 0.6);
+        }
+        
+        .btn.reset {
+            background: linear-gradient(90deg, #ff9900, #ff3300);
+        }
+        
+        .btn.reset:hover {
+            box-shadow: 
+                0 0 15px rgba(255, 153, 0, 0.8),
+                0 0 20px rgba(255, 51, 0, 0.6);
+        }
+        
+        /* Animation 1: Neon Bouncing Balls */
+        #bouncing-balls {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        
+        .ball {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            position: absolute;
+            bottom: 0;
+            box-shadow: 
+                inset 0 0 10px rgba(255, 255, 255, 0.8),
+                0 0 20px currentColor;
+        }
+        
+        .ball-1 {
+            background: radial-gradient(circle at 30% 30%, #ff00ff, #9900cc);
+            left: 25%;
+            color: #ff00ff;
+        }
+        
+        .ball-2 {
+            background: radial-gradient(circle at 30% 30%, #00ffff, #0099cc);
+            left: 50%;
+            transform: translateX(-50%);
+            color: #00ffff;
+        }
+        
+        .ball-3 {
+            background: radial-gradient(circle at 30% 30%, #ffff00, #cc9900);
+            left: 75%;
+            color: #ffff00;
+        }
+        
+        /* Animation 2: Neon Particle System */
+        #particles {
+            position: relative;
+        }
+        
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+        }
+        
+        /* Animation 3: Neon Rotating Shapes */
+        #rotating-shapes {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .shape-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+        }
+        
+        .shape {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform-origin: center;
+            box-shadow: 
+                inset 0 0 10px rgba(255, 255, 255, 0.5),
+                0 0 15px currentColor;
+        }
+        
+        .shape-1 {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #ff00ff, #9900cc);
+            border-radius: 20px;
+            margin-top: -40px;
+            margin-left: -40px;
+            color: #ff00ff;
+        }
+        
+        .shape-2 {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #00ffff, #0099cc);
+            border-radius: 50%;
+            margin-top: -30px;
+            margin-left: -30px;
+            color: #00ffff;
+        }
+        
+        .shape-3 {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #ffff00, #cc9900);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            margin-top: -20px;
+            margin-left: -20px;
+            color: #ffff00;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .developed-by {
+            font-size: 1.5rem;
+            color: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(20, 20, 40, 0.7);
+            display: inline-block;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+            box-shadow: 
+                0 0 15px rgba(255, 0, 255, 0.5),
+                0 0 25px rgba(0, 255, 255, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .developed-by span {
+            background: linear-gradient(90deg, #ff00ff, #00ffff, #ffff00);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+        
+        .developed-by::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 0, 255, 0.1), 
+                rgba(0, 255, 255, 0.1), 
+                transparent);
+            z-index: -1;
+            animation: shine 3s infinite linear;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        .animation-active {
+            box-shadow: 
+                0 0 20px rgba(0, 255, 255, 0.7),
+                0 0 30px rgba(255, 0, 255, 0.5) !important;
+        }
+        
+        /* Background neon elements */
+        .background-neon {
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .neon-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            opacity: 0.3;
+        }
+        
+        .neon-circle-1 {
+            width: 300px;
+            height: 300px;
+            background: #ff00ff;
+            top: 10%;
+            left: 10%;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+        
+        .neon-circle-2 {
+            width: 400px;
+            height: 400px;
+            background: #00ffff;
+            bottom: 10%;
+            right: 10%;
+            animation: float 25s infinite alternate-reverse ease-in-out;
+        }
+        
+        .neon-circle-3 {
+            width: 250px;
+            height: 250px;
+            background: #ffff00;
+            top: 50%;
+            left: 80%;
+            animation: float 30s infinite alternate ease-in-out;
+        }
+        
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, -50px) scale(1.1); }
+            100% { transform: translate(-50px, 50px) scale(0.9); }
+        }
+        
+        @media (max-width: 768px) {
+            .animations-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .animation-card {
+                max-width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .developed-by {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Neon Elements -->
+    <div class="background-neon">
+        <div class="neon-circle neon-circle-1"></div>
+        <div class="neon-circle neon-circle-2"></div>
+        <div class="neon-circle neon-circle-3"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <h1>Neon Animations</h1>
+            <p class="subtitle">Three vibrant animations with neon effects</p>
+        </header>
+        
+        <div class="animations-container">
+            <!-- Animation 1: Neon Bouncing Balls -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <div class="card-icon" style="color: #ff00ff; box-shadow: 0 0 15px #ff00ff;">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <h2 class="card-title" style="color: #ff00ff;">Neon Bouncing Balls</h2>
+                </div>
+                <div class="animation-area" id="bouncing-balls">
+                    <div class="ball ball-1"></div>
+                    <div class="ball ball-2"></div>
+                    <div class="ball ball-3"></div>
+                </div>
+                <p style="color: #b0b0ff;">Three neon balls with gravity simulation and glowing effects. Each ball has different bounce height and speed.</p>
+                <div class="controls">
+                    <button class="btn" id="start-bouncing">
+                        <i class="fas fa-play"></i> Start Bouncing
+                    </button>
+                    <button class="btn reset" id="reset-bouncing">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Animation 2: Neon Particle System -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <div class="card-icon" style="color: #00ffff; box-shadow: 0 0 15px #00ffff;">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h2 class="card-title" style="color: #00ffff;">Neon Particle System</h2>
+                </div>
+                <div class="animation-area" id="particles">
+                    <!-- Particles will be generated by JavaScript -->
+                </div>
+                <p style="color: #b0b0ff;">Dynamic glowing particles that move randomly. Click in the area to create a neon explosion effect.</p>
+                <div class="controls">
+                    <button class="btn" id="start-particles">
+                        <i class="fas fa-play"></i> Generate Particles
+                    </button>
+                    <button class="btn reset" id="reset-particles">
+                        <i class="fas fa-redo"></i> Clear All
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Animation 3: Neon Rotating Shapes -->
+            <div class="animation-card">
+                <div class="card-header">
+                    <div class="card-icon" style="color: #ffff00; box-shadow: 0 0 15px #ffff00;">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h2 class="card-title" style="color: #ffff00;">Neon Rotating Shapes</h2>
+                </div>
+                <div class="animation-area" id="rotating-shapes">
+                    <div class="shape-container">
+                        <div class="shape shape-1"></div>
+                        <div class="shape shape-2"></div>
+                        <div class="shape shape-3"></div>
+                    </div>
+                </div>
+                <p style="color: #b0b0ff;">Three geometric neon shapes rotating at different speeds. Control each shape's rotation independently.</p>
+                <div class="controls">
+                    <button class="btn" id="start-rotation">
+                        <i class="fas fa-play"></i> Start Rotation
+                    </button>
+                    <button class="btn" id="reverse-rotation">
+                        <i class="fas fa-backward"></i> Reverse
+                    </button>
+                    <button class="btn reset" id="reset-rotation">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="developed-by">
+                Developed by <span>Mahnoor</span> and <span>Haris</span>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Animation 1: Neon Bouncing Balls
+        const bouncingBalls = {
+            balls: document.querySelectorAll('.ball'),
+            intervals: [],
+            isRunning: false,
+            
+            init: function() {
+                const startBtn = document.getElementById('start-bouncing');
+                const resetBtn = document.getElementById('reset-bouncing');
+                
+                startBtn.addEventListener('click', () => {
+                    if (this.isRunning) {
+                        this.stop();
+                        startBtn.innerHTML = '<i class="fas fa-play"></i> Start Bouncing';
+                    } else {
+                        this.start();
+                        startBtn.innerHTML = '<i class="fas fa-pause"></i> Pause Bouncing';
+                    }
+                    this.isRunning = !this.isRunning;
+                    document.getElementById('bouncing-balls').parentElement.classList.toggle('animation-active');
+                });
+                
+                resetBtn.addEventListener('click', () => {
+                    this.reset();
+                    if (this.isRunning) {
+                        startBtn.innerHTML = '<i class="fas fa-play"></i> Start Bouncing';
+                        this.isRunning = false;
+                    }
+                    document.getElementById('bouncing-balls').parentElement.classList.remove('animation-active');
+                });
+            },
+            
+            start: function() {
+                // Clear any existing intervals
+                this.stop();
+                
+                // Define different bounce properties for each ball
+                const ballProperties = [
+                    { height: 160, speed: 800 }, // Ball 1
+                    { height: 120, speed: 1000 }, // Ball 2
+                    { height: 180, speed: 1200 }  // Ball 3
+                ];
+                
+                this.balls.forEach((ball, index) => {
+                    let position = 0;
+                    let direction = -1;
+                    let speed = ballProperties[index].speed;
+                    let maxHeight = ballProperties[index].height;
+                    
+                    const interval = setInterval(() => {
+                        // Move the ball
+                        position += direction * 2;
+                        
+                        // Apply gravity effect
+                        if (direction === -1 && position <= -maxHeight) {
+                            direction = 1; // Change direction to down
+                        } else if (direction === 1 && position >= 0) {
+                            direction = -1; // Change direction to up
+                        }
+                        
+                        // Apply easing for more realistic bounce
+                        let easing = 1;
+                        if (direction === 1 && position > -maxHeight/2) {
+                            easing = 0.7; // Slow down when approaching the ground
+                        }
+                        
+                        ball.style.bottom = (position * easing) + 'px';
+                        
+                        // Neon glow effect
+                        const glowIntensity = 20 + Math.abs(position/5);
+                        ball.style.boxShadow = 
+                            `inset 0 0 10px rgba(255, 255, 255, 0.8),
+                             0 0 ${glowIntensity}px currentColor`;
+                        
+                        // Squash effect when hitting the ground
+                        if (direction === 1 && position > -10) {
+                            ball.style.transform = `translateX(${index === 1 ? '-50%' : '0'}) scale(${1.1 - Math.abs(position/100)}, ${0.9 + Math.abs(position/100)})`;
+                        } else {
+                            ball.style.transform = `translateX(${index === 1 ? '-50%' : '0'}) scale(1, 1)`;
+                        }
+                    }, speed / 60);
+                    
+                    this.intervals.push(interval);
+                });
+            },
+            
+            stop: function() {
+                this.intervals.forEach(interval => clearInterval(interval));
+                this.intervals = [];
+            },
+            
+            reset: function() {
+                this.stop();
+                this.balls.forEach((ball, index) => {
+                    ball.style.bottom = '0px';
+                    ball.style.transform = `translateX(${index === 1 ? '-50%' : '0'}) scale(1, 1)`;
+                    ball.style.boxShadow = 
+                        `inset 0 0 10px rgba(255, 255, 255, 0.8),
+                         0 0 20px currentColor`;
+                });
+            }
+        };
+        
+        // Animation 2: Neon Particle System
+        const particleSystem = {
+            container: document.getElementById('particles'),
+            particles: [],
+            interval: null,
+            isRunning: false,
+            
+            init: function() {
+                const startBtn = document.getElementById('start-particles');
+                const resetBtn = document.getElementById('reset-particles');
+                
+                startBtn.addEventListener('click', () => {
+                    if (this.isRunning) {
+                        this.stop();
+                        startBtn.innerHTML = '<i class="fas fa-play"></i> Generate Particles';
+                    } else {
+                        this.start();
+                        startBtn.innerHTML = '<i class="fas fa-pause"></i> Stop Particles';
+                    }
+                    this.isRunning = !this.isRunning;
+                    document.getElementById('particles').parentElement.classList.toggle('animation-active');
+                });
+                
+                resetBtn.addEventListener('click', () => {
+                    this.clearParticles();
+                    if (this.isRunning) {
+                        startBtn.innerHTML = '<i class="fas fa-play"></i> Generate Particles';
+                        this.isRunning = false;
+                    }
+                    document.getElementById('particles').parentElement.classList.remove('animation-active');
+                });
+                
+                // Create explosion on click
+                this.container.addEventListener('click', (e) => {
+                    this.createNeonExplosion(e.offsetX, e.offsetY);
+                });
+            },
+            
+            start: function() {
+                this.interval = setInterval(() => {
+                    // Create a new particle
+                    this.createNeonParticle();
+                    
+                    // Remove particles if there are too many
+                    if (this.particles.length > 80) {
+                        const oldParticle = this.particles.shift();
+                        if (oldParticle && oldParticle.element) {
+                            oldParticle.element.remove();
+                        }
+                    }
+                }, 200);
+            },
+            
+            stop: function() {
+                if (this.interval) {
+                    clearInterval(this.interval);
+                    this.interval = null;
+                }
+            },
+            
+            createNeonParticle: function() {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random properties
+                const size = Math.random() * 10 + 5;
+                const x = Math.random() * (this.container.clientWidth - size);
+                const y = Math.random() * (this.container.clientHeight - size);
+                const hue = Math.floor(Math.random() * 360);
+                const color = `hsl(${hue}, 100%, 70%)`;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${x}px`;
+                particle.style.top = `${y}px`;
+                particle.style.background = color;
+                particle.style.opacity = '0.9';
+                particle.style.color = color;
+                particle.style.boxShadow = `0 0 10px ${color}, 0 0 20px ${color}`;
+                
+                this.container.appendChild(particle);
+                
+                // Store particle data
+                const particleData = {
+                    element: particle,
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 4,
+                    vy: (Math.random() - 0.5) * 4,
+                    life: 100,
+                    color: color
+                };
+                
+                this.particles.push(particleData);
+                
+                // Animate particle
+                this.animateParticle(particleData);
+            },
+            
+            animateParticle: function(particle) {
+                const animate = () => {
+                    particle.life -= 0.5;
+                    
+                    if (particle.life <= 0 || !particle.element) {
+                        // Remove dead particle
+                        const index = this.particles.indexOf(particle);
+                        if (index > -1) {
+                            this.particles.splice(index, 1);
+                        }
+                        if (particle.element) {
+                            particle.element.remove();
+                        }
+                        return;
+                    }
+                    
+                    // Update position
+                    particle.x += particle.vx;
+                    particle.y += particle.vy;
+                    
+                    // Bounce off walls
+                    if (particle.x <= 0 || particle.x >= this.container.clientWidth - parseInt(particle.element.style.width)) {
+                        particle.vx *= -0.8;
+                    }
+                    if (particle.y <= 0 || particle.y >= this.container.clientHeight - parseInt(particle.element.style.height)) {
+                        particle.vy *= -0.8;
+                    }
+                    
+                    // Apply fading
+                    const opacity = (particle.life / 100) * 0.9;
+                    particle.element.style.opacity = opacity;
+                    
+                    // Pulsing glow effect
+                    const glowIntensity = 10 + Math.sin(Date.now() / 200) * 5;
+                    particle.element.style.boxShadow = 
+                        `0 0 ${glowIntensity}px ${particle.color}, 
+                         0 0 ${glowIntensity * 2}px ${particle.color}`;
+                    
+                    // Update element position
+                    particle.element.style.left = `${particle.x}px`;
+                    particle.element.style.top = `${particle.y}px`;
+                    
+                    // Continue animation
+                    if (this.isRunning) {
+                        requestAnimationFrame(animate);
+                    }
+                };
+                
+                requestAnimationFrame(animate);
+            },
+            
+            createNeonExplosion: function(x, y) {
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(() => {
+                        const particle = document.createElement('div');
+                        particle.classList.add('particle');
+                        
+                        const size = Math.random() * 12 + 8;
+                        const hue = 280 + Math.random() * 80; // Purple/cyan range
+                        const color = `hsl(${hue}, 100%, 70%)`;
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = Math.random() * 5 + 2;
+                        
+                        particle.style.width = `${size}px`;
+                        particle.style.height = `${size}px`;
+                        particle.style.left = `${x - size/2}px`;
+                        particle.style.top = `${y - size/2}px`;
+                        particle.style.background = color;
+                        particle.style.opacity = '0.9';
+                        particle.style.color = color;
+                        particle.style.boxShadow = `0 0 15px ${color}, 0 0 30px ${color}`;
+                        
+                        this.container.appendChild(particle);
+                        
+                        const particleData = {
+                            element: particle,
+                            x: x - size/2,
+                            y: y - size/2,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed,
+                            life: 100,
+                            color: color
+                        };
+                        
+                        this.particles.push(particleData);
+                        this.animateParticle(particleData);
+                    }, i * 30);
+                }
+            },
+            
+            clearParticles: function() {
+                this.stop();
+                this.particles.forEach(particle => {
+                    if (particle.element) {
+                        particle.element.remove();
+                    }
+                });
+                this.particles = [];
+            }
+        };
+        
+        // Animation 3: Neon Rotating Shapes
+        const rotatingShapes = {
+            shapes: document.querySelectorAll('.shape'),
+            rotations: [0, 0, 0],
+            speeds: [1, -1.5, 2.2],
+            intervals: [],
+            isRunning: false,
+            
+            init: function() {
+                const startBtn = document.getElementById('start-rotation');
+                const reverseBtn = document.getElementById('reverse-rotation');
+                const resetBtn = document.getElementById('reset-rotation');
+                
+                startBtn.addEventListener('click', () => {
+                    if (this.isRunning) {
+                        this.stop();
+                        startBtn.innerHTML = '<i class="fas fa-play"></i> Start Rotation';
+                    } else {
+                        this.start();
+                        startBtn.innerHTML = '<i class="fas fa-pause"></i> Pause Rotation';
+                    }
+                    this.isRunning = !this.isRunning;
+                    document.getElementById('rotating-shapes').parentElement.classList.toggle('animation-active');
+                });
+                
+                reverseBtn.addEventListener('click', () => {
+                    this.speeds = this.speeds.map(speed => -speed);
+                });
+                
+                resetBtn.addEventListener('click', () => {
+                    this.reset();
+                    if (this.isRunning) {
+                        startBtn.innerHTML = '<i class="fas fa-play"></i> Start Rotation';
+                        this.isRunning = false;
+                    }
+                    document.getElementById('rotating-shapes').parentElement.classList.remove('animation-active');
+                });
+            },
+            
+            start: function() {
+                // Clear any existing intervals
+                this.stop();
+                
+                this.shapes.forEach((shape, index) => {
+                    const interval = setInterval(() => {
+                        this.rotations[index] += this.speeds[index];
+                        shape.style.transform = `translate(-50%, -50%) rotate(${this.rotations[index]}deg)`;
+                        
+                        // Pulsing glow effect
+                        const glowIntensity = 15 + Math.sin(Date.now() / 500 + index) * 5;
+                        shape.style.boxShadow = 
+                            `inset 0 0 10px rgba(255, 255, 255, 0.5),
+                             0 0 ${glowIntensity}px currentColor`;
+                    }, 30);
+                    
+                    this.intervals.push(interval);
+                });
+            },
+            
+            stop: function() {
+                this.intervals.forEach(interval => clearInterval(interval));
+                this.intervals = [];
+            },
+            
+            reset: function() {
+                this.stop();
+                this.rotations = [0, 0, 0];
+                this.speeds = [1, -1.5, 2.2];
+                this.shapes.forEach((shape, index) => {
+                    shape.style.transform = `translate(-50%, -50%) rotate(0deg)`;
+                    shape.style.boxShadow = 
+                        `inset 0 0 10px rgba(255, 255, 255, 0.5),
+                         0 0 15px currentColor`;
+                });
+            }
+        };
+        
+        // Initialize all animations when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            bouncingBalls.init();
+            particleSystem.init();
+            rotatingShapes.init();
+        });
+    </script>
+</body>
+</html>
